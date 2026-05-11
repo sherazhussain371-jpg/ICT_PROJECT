@@ -1,22 +1,24 @@
 import streamlit as st
 
-# Set the page configuration
-st.set_page_config(page_title="Mechanical Utility App", layout="centered", page_icon="⚙️")
+# Set the page configuration to 'wide' to better accommodate the sidebar
+st.set_page_config(page_title="Mechanical Utility App", layout="wide", page_icon="⚙️")
 
-# Header Section with Required Identity Details
-st.title("⚙️ Mechanical Unit Converter & Density Checker")
-st.markdown("---")
-st.markdown("### **Developer Profile**")
-st.markdown("**Name:** Sheraz Hussain")
-st.markdown("**Roll Number:** 25-ME-72")
-st.markdown("---")
+# --- SIDEBAR: Profile & Navigation ---
+with st.sidebar:
+    st.title("⚙️ MechUtils")
+    st.markdown("---")
+    st.markdown("### **Developer Profile**")
+    st.markdown("**Name:** Sheraz Hussain")
+    st.markdown("**Roll Number:** 25-ME-72")
+    st.markdown("---")
+    
+    # Navigation Radio Buttons
+    page = st.radio("Select Tool:", ["🔄 Unit Converter", "🧱 Material Density Checker"])
 
-# Navigation using Tabs
-tab1, tab2 = st.tabs(["🔄 Unit Converter", "🧱 Material Density Checker"])
+# --- MAIN PAGE CONTENT ---
 
-# --- TAB 1: UNIT CONVERTER ---
-with tab1:
-    st.header("Unit Converter")
+if page == "🔄 Unit Converter":
+    st.title("Unit Converter")
     st.write("Convert common mechanical engineering units.")
     
     category = st.selectbox("Select Measurement Category", ["Force", "Pressure", "Work/Energy"])
@@ -42,9 +44,8 @@ with tab1:
 
     st.success(f"**Result:** {input_val} {from_unit} = {result:.4f} {to_unit}")
 
-# --- TAB 2: MATERIAL DENSITY CHECKER ---
-with tab2:
-    st.header("Material Density Checker")
+elif page == "🧱 Material Density Checker":
+    st.title("Material Density Checker")
     st.write("Check the standard densities of common engineering materials.")
     
     # Dictionary of standard materials and their densities
